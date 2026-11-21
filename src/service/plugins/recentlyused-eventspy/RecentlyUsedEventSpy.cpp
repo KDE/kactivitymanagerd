@@ -74,6 +74,9 @@ void RecentlyUsedEventSpyPlugin::fileUpdated(const QString &filename)
     QXmlStreamReader reader(&file);
     QList<Bookmark> bookmarks;
     Bookmark current;
+    const auto accessedSinceLastRun = [this](const Bookmark &mark) {
+        return mark.added > m_lastUpdate || mark.modified > m_lastUpdate || mark.visited > m_lastUpdate;
+    };
     while (!reader.atEnd()) {
         const auto token = reader.readNext();
         if (token == QXmlStreamReader::StartElement) {
@@ -88,7 +91,7 @@ void RecentlyUsedEventSpyPlugin::fileUpdated(const QString &filename)
                 current.visited = QDateTime::fromString(visited, Qt::ISODate);
 
                 // application for the current bookmark
-            } else if (reader.qualifiedName() == QLatin1String("bookmark:application")) {
+            } else if (reader.qualifiedName() == QLatin1String("bookmark:application") && accessedSinceLastRun(current)) {
                 Application app;
 
                 QString exec = reader.attributes().value("exec").toString();
@@ -138,7 +141,7 @@ void RecentlyUsedEventSpyPlugin::fileUpdated(const QString &filename)
 
     // then find the files that were accessed since last run
     for (const Bookmark &mark : std::as_const(bookmarks)) {
-        if (mark.added > m_lastUpdate || mark.modified > m_lastUpdate || mark.visited > m_lastUpdate) {
+        if (accessedSinceLastRun(mark)) {
             addDocument(mark.href, mark.latestApplication(), mark.mimetype);
         }
     }
