@@ -8,7 +8,6 @@ ecm_qt_declare_logging_category(org.kde.ActivityManager.LibreOfficeEventSpy
    DESCRIPTION "KActivities LibreOffice Event Spy Resources" EXPORT KACTIVITYMANAGERD)
 
 target_link_libraries(org.kde.ActivityManager.LibreOfficeEventSpy
-   Qt::Xml
    KF6::Service
 )
 

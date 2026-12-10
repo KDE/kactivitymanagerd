@@ -2,7 +2,6 @@
 kamd_add_plugin(org.kde.ActivityManager.GlobalShortcuts SOURCES GlobalShortcutsPlugin.cpp)
 
 target_link_libraries (org.kde.ActivityManager.GlobalShortcuts
-   Qt::Widgets
    KF6::GlobalAccel
    KF6::I18n
    KF6::XmlGui

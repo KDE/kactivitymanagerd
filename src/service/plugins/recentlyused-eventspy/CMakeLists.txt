@@ -8,7 +8,6 @@ ecm_qt_declare_logging_category(org.kde.ActivityManager.RecentlyUsedEventSpy
    DESCRIPTION "KActivities RecentlyUsed Event Spy Resources" EXPORT KACTIVITYMANAGERD)
 
 target_link_libraries(org.kde.ActivityManager.RecentlyUsedEventSpy
-   Qt::Xml
    KF6::Service
 )
 
