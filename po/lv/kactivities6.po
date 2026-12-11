@@ -33,7 +33,7 @@ msgstr "einars8@gmail.com"
 #: service/Activities.cpp:62
 #, kde-format
 msgid "Default"
-msgstr "Noklusējuma"
+msgstr "Noklusējums"
 
 #: service/plugins/globalshortcuts/GlobalShortcutsPlugin.cpp:28
 #, kde-format
